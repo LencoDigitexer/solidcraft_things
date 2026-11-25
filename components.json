@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "curriculum": "КПМИС / Arduino Basic to Advanced",
+    "coordinate_system": "Bottom-left corner is (0,0). Z is height.",
+    "hole_standard": "M3 screws (3.2mm hole diameter for clearance)"
+  },
+  "components": [
+    {
+      "id": "led_5mm_module",
+      "name": "Модуль светодиода 5мм (с резистором)",
+      "lab_reference": ["ЛР 1", "ЛР 2", "ЛР 3", "ЛР 6"],
+      "category": "output",
+      "dimensions_mm": {"length": 32.0, "width": 14.0, "height": 8.0},
+      "clearance_mm": {"top": 10.0, "sides": 2.0},
+      "mounting_holes": {
+        "diameter_mm": 3.2,
+        "count": 2,
+        "coordinates_mm": [{"x": 3.0, "y": 7.0}, {"x": 29.0, "y": 7.0}]
+      },
+      "pinout": ["VCC", "GND", "SIG"]
+    },
+    {
+      "id": "piezo_buzzer_module",
+      "name": "Пьезодинамик (активный/пассивный) модуль",
+      "lab_reference": ["ЛР 4", "ЛР 8"],
+      "category": "output",
+      "dimensions_mm": {"length": 32.0, "width": 14.0, "height": 12.0},
+      "clearance_mm": {"top": 15.0, "sides": 2.0},
+      "mounting_holes": {
+        "diameter_mm": 3.2,
+        "count": 2,
+        "coordinates_mm": [{"x": 3.0, "y": 7.0}, {"x": 29.0, "y": 7.0}]
+      },
+      "pinout": ["VCC", "GND", "I/O"]
+    },
+    {
+      "id": "photoresistor_module",
+      "name": "Модуль фоторезистора (GL5528 + компаратор LM393)",
+      "lab_reference": ["ЛР 5"],
+      "category": "sensor",
+      "dimensions_mm": {"length": 32.0, "width": 14.0, "height": 8.0},
+      "clearance_mm": {"top": 5.0, "sides": 2.0},
+      "mounting_holes": {
+        "diameter_mm": 3.2,
+        "count": 2,
+        "coordinates_mm": [{"x": 3.0, "y": 7.0}, {"x": 29.0, "y": 7.0}]
+      },
+      "pinout": ["VCC", "GND", "DO", "AO"]
+    },
+    {
+      "id": "tactile_button_module",
+      "name": "Модуль тактовой кнопки 6x6x5мм",
+      "lab_reference": ["ЛР 7", "ЛР 9"],
+      "category": "input",
+      "dimensions_mm": {"length": 32.0, "width": 14.0, "height": 10.0},
+      "clearance_mm": {"top": 8.0, "sides": 2.0},
+      "mounting_holes": {
+        "diameter_mm": 3.2,
+        "count": 2,
+        "coordinates_mm": [{"x": 3.0, "y": 7.0}, {"x": 29.0, "y": 7.0}]
+      },
+      "pinout": ["VCC", "GND", "SIG"]
+    },
+    {
+      "id": "tm1637_4digit",
+      "name": "4-разрядный 7-сегментный индикатор TM1637",
+      "lab_reference": ["ЛР 10"],
+      "category": "display",
+      "dimensions_mm": {"length": 42.0, "width": 24.0, "height": 12.0},
+      "clearance_mm": {"top": 5.0, "sides": 2.0},
+      "mounting_holes": {
+        "diameter_mm": 3.2,
+        "count": 4,
+        "coordinates_mm": [
+          {"x": 3.0, "y": 3.0}, {"x": 39.0, "y": 3.0},
+          {"x": 3.0, "y": 21.0}, {"x": 39.0, "y": 21.0}
+        ]
+      },
+      "pinout": ["VCC", "GND", "CLK", "DIO"]
+    },
+    {
+      "id": "dht11_module",
+      "name": "Датчик температуры и влажности DHT11 (на плате)",
+      "lab_reference": ["ЛР 11"],
+      "category": "sensor",
+      "dimensions_mm": {"length": 40.0, "width": 15.0, "height": 10.0},
+      "clearance_mm": {"top": 15.0, "sides": 2.0},
+      "mounting_holes": {
+        "diameter_mm": 3.2,
+        "count": 2,
+        "coordinates_mm": [{"x": 3.0, "y": 7.5}, {"x": 37.0, "y": 7.5}]
+      },
+      "pinout": ["VCC", "GND", "DATA"]
+    },
+    {
+      "id": "lcd_1602_i2c",
+      "name": "LCD дисплей 1602 с I2C модулем",
+      "lab_reference": ["ЛР 14"],
+      "category": "display",
+      "dimensions_mm": {"length": 80.0, "width": 36.0, "height": 20.0},
+      "clearance_mm": {"top": 10.0, "sides": 2.0},
+      "mounting_holes": {
+        "diameter_mm": 3.2,
+        "count": 4,
+        "coordinates_mm": [
+          {"x": 2.5, "y": 2.5}, {"x": 77.5, "y": 2.5},
+          {"x": 2.5, "y": 33.5}, {"x": 77.5, "y": 33.5}
+        ]
+      },
+      "pinout": ["VCC", "GND", "SDA", "SCL"]
+    },
+    {
+      "id": "sg90_servo",
+      "name": "Сервопривод SG90 (9г)",
+      "lab_reference": ["ЛР 15"],
+      "category": "actuator",
+      "dimensions_mm": {"length": 23.0, "width": 12.2, "height": 29.0},
+      "clearance_mm": {"top": 20.0, "sides": 2.0},
+      "mounting_holes": {
+        "diameter_mm": 2.5,
+        "count": 2,
+        "coordinates_mm": [{"x": 1.5, "y": 6.1}, {"x": 21.5, "y": 6.1}],
+        "spacing_mm": 20.0
+      },
+      "pinout": ["VCC (5V)", "GND", "PWM"]
+    },
+    {
+      "id": "stepper_28byj48_with_uln2003",
+      "name": "Шаговый двигатель 28BYJ-48 с драйвером ULN2003",
+      "lab_reference": ["ЛР 16"],
+      "category": "actuator",
+      "dimensions_mm": {"length": 32.0, "width": 22.0, "height": 25.0},
+      "clearance_mm": {"top": 15.0, "sides": 2.0},
+      "mounting_holes": {
+        "diameter_mm": 3.2,
+        "count": 2,
+        "note": "Отверстия на плате драйвера ULN2003",
+        "coordinates_mm": [{"x": 3.0, "y": 11.0}, {"x": 29.0, "y": 11.0}]
+      },
+      "pinout": ["IN1", "IN2", "IN3", "IN4", "VCC", "GND"]
+    },
+    {
+      "id": "dc_motor_tt_with_l298n",
+      "name": "Двигатель постоянного тока TT + Драйвер L298N",
+      "lab_reference": ["ЛР 17", "ЛР 21"],
+      "category": "actuator",
+      "dimensions_mm": {"length": 43.0, "width": 43.0, "height": 27.0},
+      "clearance_mm": {"top": 15.0, "sides": 3.0},
+      "mounting_holes": {
+        "diameter_mm": 3.2,
+        "count": 4,
+        "note": "Отверстия на плате драйвера L298N",
+        "coordinates_mm": [
+          {"x": 2.5, "y": 2.5}, {"x": 40.5, "y": 2.5},
+          {"x": 2.5, "y": 40.5}, {"x": 40.5, "y": 40.5}
+        ]
+      },
+      "pinout": ["12V", "GND", "5V", "ENA", "IN1", "IN2", "IN3", "IN4", "ENB", "OUT1", "OUT2", "OUT3", "OUT4"]
+    },
+    {
+      "id": "ir_receiver_vs1838b",
+      "name": "ИК-приемник VS1838B (модуль)",
+      "lab_reference": ["ЛР 19"],
+      "category": "sensor",
+      "dimensions_mm": {"length": 18.0, "width": 15.0, "height": 10.0},
+      "clearance_mm": {"top": 10.0, "sides": 2.0, "front": 15.0},
+      "mounting_holes": {
+        "diameter_mm": 3.2,
+        "count": 2,
+        "coordinates_mm": [{"x": 3.0, "y": 7.5}, {"x": 15.0, "y": 7.5}]
+      },
+      "pinout": ["VCC", "GND", "SIG"]
+    },
+    {
+      "id": "bluetooth_hc05",
+      "name": "Bluetooth модуль HC-05 / HC-06",
+      "lab_reference": ["ЛР 20", "Сетевой функционал"],
+      "category": "communication",
+      "dimensions_mm": {"length": 43.0, "width": 16.0, "height": 18.0},
+      "clearance_mm": {"top": 10.0, "sides": 2.0},
+      "mounting_holes": {
+        "diameter_mm": 3.2,
+        "count": 2,
+        "coordinates_mm": [{"x": 3.0, "y": 8.0}, {"x": 40.0, "y": 8.0}]
+      },
+      "pinout": ["VCC", "GND", "TXD", "RXD", "STATE", "EN"]
+    }
+  ]
+}
