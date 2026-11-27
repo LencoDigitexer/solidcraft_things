@@ -1,0 +1,1403 @@
+{
+  "commands": [
+    {
+      "command": "component.create",
+      "params": { "name": "Wooden_Base", "activate": true }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 12, "name": "WoodenBaseSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-90, 0], "p1": [90, 200] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "WoodenBaseSketch",
+        "distance": 5,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Wooden_Base_Plate"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 12, "name": "BaseHolesSketch" }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [-84, 6], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [84, 6], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [-84, 194], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [84, 194], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [-72, 58], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [-72, 78], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [72, 58], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [72, 78], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [-20.5, 72], "diameter": 3.5 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [-20.5, 130], "diameter": 3.5 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [20.5, 72], "diameter": 3.5 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [20.5, 130], "diameter": 3.5 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [-82.5, 6.5], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [-44.5, 6.5], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [-82.5, 44.5], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [-44.5, 44.5], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [40, 5], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [84, 5], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [40, 49], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [84, 49], "diameter": 3.2 }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "BaseHolesSketch",
+        "profiles": "all",
+        "distance": 6,
+        "direction": "positive",
+        "operation": "cut",
+        "targets": ["Wooden_Base_Plate"]
+      }
+    },
+
+    {
+      "command": "component.create",
+      "params": { "name": "Chassis_Armor", "parent": "root", "activate": true }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": { "origin": [-128, 0, 0], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1] },
+        "name": "LeftOuterArmorSketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [[-5, 5], [205, 5], [205, 25], [112, 96], [-5, 96]],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "LeftOuterArmorSketch",
+        "distance": 6,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Chassis_Armor_Body"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": { "origin": [122, 0, 0], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1] },
+        "name": "RightOuterArmorSketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [[-5, 5], [205, 5], [205, 25], [112, 96], [-5, 96]],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "RightOuterArmorSketch",
+        "distance": 6,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 5, "name": "RearWallSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-122, -5], "p1": [122, 0] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "RearWallSketch",
+        "distance": 91,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 90, "name": "RearTopDeckSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-122, 0], "p1": [122, 13] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "RearTopDeckSketch",
+        "distance": 6,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": { "origin": [-94, 0, 0], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1] },
+        "name": "LeftInnerWallSketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [[0, 5], [205, 5], [205, 22], [115, 76], [0, 76]],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "LeftInnerWallSketch",
+        "distance": 4,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": { "origin": [90, 0, 0], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1] },
+        "name": "RightInnerWallSketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [[0, 5], [205, 5], [205, 22], [115, 76], [0, 76]],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "RightInnerWallSketch",
+        "distance": 4,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 70, "name": "WheelWellRoofsSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-122, 30], "p1": [-94, 106] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [94, 30], "p1": [122, 106] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "WheelWellRoofsSketch",
+        "profiles": "all",
+        "distance": 6,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 5, "name": "WheelWellBulkheadsSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-122, 25], "p1": [-94, 31] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [94, 25], "p1": [122, 31] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-122, 105], "p1": [-94, 111] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [94, 105], "p1": [122, 111] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "WheelWellBulkheadsSketch",
+        "profiles": "all",
+        "distance": 66,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 5, "name": "BaseLedgesAndCrossbeamsSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-90, 0], "p1": [-82, 200] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [82, 0], "p1": [90, 200] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-82, 69], "p1": [82, 75] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-82, 127], "p1": [82, 133] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "BaseLedgesAndCrossbeamsSketch",
+        "profiles": "all",
+        "distance": 7,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": { "origin": [-122, 0, 0], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1] },
+        "name": "FrontChinSkidSketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [[198, 5], [212, 5], [212, 9], [198, 17]],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "FrontChinSkidSketch",
+        "distance": 244,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 75, "name": "HingeTowersSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-90, 10], "p1": [-82, 28] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [82, 10], "p1": [90, 28] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "HingeTowersSketch",
+        "profiles": "all",
+        "distance": 20,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 5, "name": "BellcrankMountsSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-35, 0], "p1": [-29, 16] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [29, 0], "p1": [35, 16] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "BellcrankMountsSketch",
+        "profiles": "all",
+        "distance": 59,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 12, "name": "TrayPillarsSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-90, 50], "p1": [-83, 55] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [83, 50], "p1": [90, 55] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-90, 100], "p1": [-83, 105] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [83, 100], "p1": [90, 105] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "TrayPillarsSketch",
+        "profiles": "all",
+        "distance": 38,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 49, "name": "ElectronicsTraySketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-90, 50], "p1": [90, 105] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "ElectronicsTraySketch",
+        "distance": 3,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 6.2,
+        "height": 186,
+        "base": [-93, 20, 89],
+        "axis": "X",
+        "operation": "cut",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 6.2,
+        "height": 76,
+        "base": [-38, 7.5, 57],
+        "axis": "X",
+        "operation": "cut",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 14,
+        "height": 260,
+        "base": [-130, 68, 32.5],
+        "axis": "X",
+        "operation": "cut",
+        "targets": ["Chassis_Armor_Body"]
+      }
+    },
+
+    {
+      "command": "component.create",
+      "params": { "name": "Flipper_Arm", "parent": "root", "activate": true }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": { "origin": [-120, 0, 0], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1] },
+        "name": "FlipperWedgeSketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [14, 96],
+          [112, 96],
+          [232, 4],
+          [232, 2],
+          [222, 2],
+          [110, 90],
+          [14, 90]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "FlipperWedgeSketch",
+        "distance": 240,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Flipper_Wedge_Arm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 83, "name": "FlipperHingeLugsSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-81, 14], "p1": [-73, 28] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [73, 14], "p1": [81, 28] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "FlipperHingeLugsSketch",
+        "profiles": "all",
+        "distance": 9,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Flipper_Wedge_Arm"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 80, "name": "FlipperClevisEarsSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-26.5, 38], "p1": [-22.5, 48] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-18.5, 38], "p1": [-14.5, 48] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [14.5, 38], "p1": [18.5, 48] }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [22.5, 38], "p1": [26.5, 48] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "FlipperClevisEarsSketch",
+        "profiles": "all",
+        "distance": 11,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Flipper_Wedge_Arm"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 6.2,
+        "height": 170,
+        "base": [-85, 20, 89],
+        "axis": "X",
+        "operation": "cut",
+        "targets": ["Flipper_Wedge_Arm"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.2,
+        "height": 60,
+        "base": [-30, 43, 85],
+        "axis": "X",
+        "operation": "cut",
+        "targets": ["Flipper_Wedge_Arm"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 6,
+        "height": 184,
+        "base": [-92, 20, 89],
+        "axis": "X",
+        "operation": "new",
+        "body_name": "Flipper_Hinge_Pin"
+      }
+    },
+
+    {
+      "command": "component.create",
+      "params": { "name": "Drive_System", "parent": "root", "activate": true }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 12.25,
+        "height": 53.8,
+        "base": [-88, 68, 32.5],
+        "axis": "X",
+        "operation": "new",
+        "body_name": "Motor_JGA25_370_Left"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4,
+        "height": 26,
+        "base": [-114, 68, 32.5],
+        "axis": "X",
+        "operation": "join",
+        "targets": ["Motor_JGA25_370_Left"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 12.25,
+        "height": 53.8,
+        "base": [34.2, 68, 32.5],
+        "axis": "X",
+        "operation": "new",
+        "body_name": "Motor_JGA25_370_Right"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4,
+        "height": 26,
+        "base": [88, 68, 32.5],
+        "axis": "X",
+        "operation": "join",
+        "targets": ["Motor_JGA25_370_Right"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": { "origin": [-88, 0, 0], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1] },
+        "name": "LBracketLeftVertSketch"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [53, 17], "p1": [83, 47] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "LBracketLeftVertSketch",
+        "distance": 3,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Motor_LBracket_Left"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 17, "name": "LBracketLeftBaseSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-88, 53], "p1": [-62, 83] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "LBracketLeftBaseSketch",
+        "distance": 3,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Motor_LBracket_Left"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8,
+        "height": 8,
+        "base": [-90, 68, 32.5],
+        "axis": "X",
+        "operation": "cut",
+        "targets": ["Motor_LBracket_Left"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": { "origin": [85, 0, 0], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1] },
+        "name": "LBracketRightVertSketch"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [53, 17], "p1": [83, 47] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "LBracketRightVertSketch",
+        "distance": 3,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Motor_LBracket_Right"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 17, "name": "LBracketRightBaseSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [62, 53], "p1": [88, 83] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "LBracketRightBaseSketch",
+        "distance": 3,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Motor_LBracket_Right"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 8,
+        "height": 8,
+        "base": [82, 68, 32.5],
+        "axis": "X",
+        "operation": "cut",
+        "targets": ["Motor_LBracket_Right"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 32.5,
+        "height": 26,
+        "base": [-120, 68, 32.5],
+        "axis": "X",
+        "operation": "new",
+        "body_name": "Wheel_Left"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.2,
+        "height": 28,
+        "base": [-121, 68, 32.5],
+        "axis": "X",
+        "operation": "cut",
+        "targets": ["Wheel_Left"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 32.5,
+        "height": 26,
+        "base": [94, 68, 32.5],
+        "axis": "X",
+        "operation": "new",
+        "body_name": "Wheel_Right"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.2,
+        "height": 28,
+        "base": [93, 68, 32.5],
+        "axis": "X",
+        "operation": "cut",
+        "targets": ["Wheel_Right"]
+      }
+    },
+
+    {
+      "command": "component.create",
+      "params": { "name": "Flipper_Actuators", "parent": "root", "activate": true }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 17, "name": "ActuatorLeftBodySketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-33, 50], "p1": [-8, 160] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "ActuatorLeftBodySketch",
+        "distance": 30,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Chameleon_A2_Left_Body"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 17, "name": "ActuatorLeftMotorNicheSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-68, 95], "p1": [-33, 130] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "ActuatorLeftMotorNicheSketch",
+        "distance": 30,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chameleon_A2_Left_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 17, "name": "ActuatorLeftScrewHolesSketch" }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [-20.5, 72], "diameter": 4 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [-20.5, 130], "diameter": 4 }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "ActuatorLeftScrewHolesSketch",
+        "profiles": "all",
+        "distance": 32,
+        "direction": "positive",
+        "operation": "cut",
+        "targets": ["Chameleon_A2_Left_Body"]
+      }
+    },
+
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 17, "name": "ActuatorRightBodySketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [8, 50], "p1": [33, 160] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "ActuatorRightBodySketch",
+        "distance": 30,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Chameleon_A2_Right_Body"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 17, "name": "ActuatorRightMotorNicheSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [33, 95], "p1": [68, 130] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "ActuatorRightMotorNicheSketch",
+        "distance": 30,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Chameleon_A2_Right_Body"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 17, "name": "ActuatorRightScrewHolesSketch" }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [20.5, 72], "diameter": 4 }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": { "center": [20.5, 130], "diameter": 4 }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "ActuatorRightScrewHolesSketch",
+        "profiles": "all",
+        "distance": 32,
+        "direction": "positive",
+        "operation": "cut",
+        "targets": ["Chameleon_A2_Right_Body"]
+      }
+    },
+
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 6,
+        "height": 35,
+        "base": [-20.5, 15, 32.5],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Actuator_Left_Rod"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 10,
+        "height": 4,
+        "base": [-22.5, 15, 32.5],
+        "axis": "X",
+        "operation": "join",
+        "targets": ["Actuator_Left_Rod"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.2,
+        "height": 8,
+        "base": [-24.5, 15, 32.5],
+        "axis": "X",
+        "operation": "cut",
+        "targets": ["Actuator_Left_Rod"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 6,
+        "height": 35,
+        "base": [20.5, 15, 32.5],
+        "axis": "Y",
+        "operation": "new",
+        "body_name": "Actuator_Right_Rod"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 10,
+        "height": 4,
+        "base": [18.5, 15, 32.5],
+        "axis": "X",
+        "operation": "join",
+        "targets": ["Actuator_Right_Rod"]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 4.2,
+        "height": 8,
+        "base": [16.5, 15, 32.5],
+        "axis": "X",
+        "operation": "cut",
+        "targets": ["Actuator_Right_Rod"]
+      }
+    },
+
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": 6,
+        "height": 74,
+        "base": [-37, 7.5, 57],
+        "axis": "X",
+        "operation": "new",
+        "body_name": "Bellcrank_Shaft"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": { "origin": [-26.5, 0, 0], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1] },
+        "name": "BellcrankLeftSketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [4, 62],
+          [12, 62],
+          [42, 53],
+          [42, 45],
+          [16, 48],
+          [20, 29],
+          [11, 29],
+          [4, 54]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "BellcrankLeftSketch",
+        "distance": 4,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Bellcrank_Left"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": { "origin": [22.5, 0, 0], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1] },
+        "name": "BellcrankRightSketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [4, 62],
+          [12, 62],
+          [42, 53],
+          [42, 45],
+          [16, 48],
+          [20, 29],
+          [11, 29],
+          [4, 54]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "BellcrankRightSketch",
+        "distance": 4,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Bellcrank_Right"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": { "origin": [-22.5, 0, 0], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1] },
+        "name": "PushLinkLeftSketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [[35, 45], [42, 45], [46, 88], [39, 88]],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "PushLinkLeftSketch",
+        "distance": 4,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "PushLink_Left"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": { "origin": [18.5, 0, 0], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1] },
+        "name": "PushLinkRightSketch"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [[35, 45], [42, 45], [46, 88], [39, 88]],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "PushLinkRightSketch",
+        "distance": 4,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "PushLink_Right"
+      }
+    },
+
+    {
+      "command": "component.create",
+      "params": { "name": "Electronics", "parent": "root", "activate": true }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 52, "name": "ArduinoUnoSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-84, 50], "p1": [-15.4, 103.4] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "ArduinoUnoSketch",
+        "distance": 15,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Arduino_Uno"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 54, "name": "ArduinoUSBSketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-85, 62], "p1": [-69, 74] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "ArduinoUSBSketch",
+        "distance": 11,
+        "direction": "positive",
+        "operation": "join",
+        "targets": ["Arduino_Uno"]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 17, "name": "L298N_PCB_Sketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [-85, 4], "p1": [-42, 47] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "L298N_PCB_Sketch",
+        "distance": 27,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Driver_L298N"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 17, "name": "BTS7960Sketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [37, 2], "p1": [87, 52] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "BTS7960Sketch",
+        "distance": 40,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Driver_BTS7960_43A"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 52, "name": "HC05Sketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [20, 88], "p1": [63, 104] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "HC05Sketch",
+        "distance": 18,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Bluetooth_HC05"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": { "plane": "XY", "offset": 52, "name": "BatterySketch" }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": { "p0": [15, 52], "p1": [85, 87] }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "BatterySketch",
+        "distance": 22,
+        "direction": "positive",
+        "operation": "new",
+        "body_name": "Battery_3S_LiPo"
+      }
+    },
+
+    {
+      "command": "component.activate",
+      "params": { "component": "root" }
+    }
+  ]
+}
