@@ -1,7 +1,16 @@
-### Команда сохранения (пример)
+### Команда сохранения и правила форматов (ВАЖНО)
+
+> **ЗАПРЕТ НА ZIP-ФОРМАТЫ:** НЕ генерируй и НЕ используй форматы на базе ZIP-архивов — **`.solidcraft`**, **`.sc`**, **`.3mf`** (`3mf`, `3mf-tagged`, `file.export_3mf`).
+> - В CLI используй только **`.json`** (`--save <name>_gui.json` для открытия в GUI через `File -> Open`), **`.stl`** (`--out <name>.stl` для 3D-печати) или **`.step`** (`--out <name>.step` для CAD).
+> - Внутри JSON-скрипта **не добавляй** `file.export` с `format: "3mf"` / `"3mf-tagged"`, `file.export_3mf`, а также `file.save` / `file.save_as` в `.sc` / `.solidcraft`. Если нужен встроенный экспорт в скрипте — используй только `format: "stl"`, `"obj"` или `"step"`.
 
 ```bash
-solidcraft-cli run rover.json --save rover.solidcraft
+# Сохранить проект для открытия в GUI (plain JSON, без ZIP)
+solidcraft-cli run rover.json --save rover_gui.json
+
+# Экспортировать для 3D-печати или CAD (без ZIP)
+solidcraft-cli run rover.json --out rover.stl
+solidcraft-cli run rover.json --out rover.step
 ```
 
 ### Пример скетча куба 20 20 20
@@ -199,8 +208,8 @@ solidcraft-cli run rover.json --save rover.solidcraft
 - **`solid.cell_grid`**: `size, web, depth: expr | through_all: true`, `shape?: hexagon|square|triangle|circle|polygon`, `sides?`, `dot_grid?: hexagonal|square`, `angle?`, `anchor?`, `clip?: whole|snap|free`, `keepout_clip?`, `snap_inset?`, `margin?`, `direction?`, `sketch?`, `profiles?`, `targets?`, `name?`
 - **`solid.pattern.rectangular`**: `features | bodies | components: [names]`, `dir1: [x,y,z]`, `count1, spacing1`, `dir2?, count2?, spacing2?`, `alignment?, alignment2?`, `reversed?, reversed2?`
 - **`solid.pattern.circular`**: `features | bodies | components: [names]`, `axis: X|Y|Z|axis_name|{origin,dir}|{edge|face:[x,y,z]}`, `count`, `angle?`, `alignment?`, `reversed?`
-- **`solid.pattern.path`**: `features | bodies: [names]`, `path_sketch`, `path: [curve_ids]`, `count`, `spacing | distance`, `orientation?: identical|path`, `flip?`
-- **`solid.mirror`**: `features | bodies: [names]`, `combine?: bool`, `plane: XY|XZ|YZ|plane|{origin,normal}|{origin,x_dir,y_dir}`
+- **`solid.pattern.path`**: `features | bodies | components: [names]`, `path_sketch`, `path: [curve_ids]`, `count`, `spacing | distance`, `orientation?: identical|path`, `flip?`
+- **`solid.mirror`**: `features | bodies | components: [names]`, `combine?: bool`, `plane: XY|XZ|YZ|plane|{origin,normal}|{origin,x_dir,y_dir}`
 - **`solid.scale`**: `bodies: [names]`, `factor: expr | factors: [x,y,z]`, `origin?: [x,y,z]`
 - **`solid.move`**: `bodies: [names]`, `translate?: [x,y,z]`, `axis?: [x,y,z]`, `angle?: angle`, `origin?: [x,y,z]`, `matrix?: 3x4|4x4`, `copy?: bool`, `occurrences?`, `name?, body_name?, body_names?`
 - **`solid.align`**: `bodies: [names]`, `from | from_face | from_plane | from_frame`, `to | to_face | to_plane | to_frame`, `flip?`, `axes?: [x,y,z]`, `angle?`
@@ -295,7 +304,7 @@ solidcraft-cli run rover.json --save rover.solidcraft
 - **`component.move_bodies`** / **`component.copy_bodies`**: `bodies: [names]`, `component?`, `component_path?`, `from_path?`
 - **`component.move_sketches`** / **`component.move_sketches.to_parts`** / **`component.move_features`**
 - **`component.capture_position`** / **`component.revert_position`** (`occurrences?`)
-- **`component.insert_design`**: `path: .sc`, `configuration?`, `name?`, `parent?`, `translate?: [x,y,z]`, `reuse?: bool`
+- **`component.insert_design`**: `path: .json` *(не использовать ZIP `.sc`)*, `configuration?`, `name?`, `parent?`, `translate?: [x,y,z]`, `reuse?: bool`
 - **`component.update_links`** / **`component.relink`** / **`component.break_link`** / **`component.extract`** / **`component.replace_with_link`** / **`component.links`** / **`component.paste_new`** / **`component.paste_from_design`**
 - **`component.properties`** / **`occurrence.properties`**: физические свойства (масса, объём, ЦМ, инерция)
 - **`occurrence.copy`**: `component|occurrence`, `path?`, `parent?`, `translate?`, `in_place?`, `parent_path?`
@@ -355,5 +364,5 @@ solidcraft-cli run rover.json --save rover.solidcraft
 - **`material.assign`**: `bodies: [names], material: name`
 - **`material.create`** / **`material.edit`** / **`material.list`** / **`material.inspect`** / **`material.delete`**
 - **`edit.undo`** / **`edit.redo`** / **`edit.checkpoint`** / **`edit.restore_checkpoint`**
-- **`file.new`** / **`doc.open`** / **`file.insert_step`** / **`file.insert_mesh`** / **`file.save`** / **`file.save_as`**
-- **`file.export`**: `path`, `format?: stl|stla|obj|step|3mf|3mf-tagged|glb|urdf|json`, `bodies?`, `quality?: standard|fine|finest`, `objects?: body|component`, `lay_on_print_faces?: bool` (+ `file.export_step`, `file.export_stl`, `file.export_3mf`, `file.export_obj`, `file.export_urdf`, `file.save_mesh`, `sketch.export_dxf`)
+- **`file.new`** / **`doc.open`** / **`file.insert_step`** / **`file.insert_mesh`** / **`file.save`** / **`file.save_as`** *(только `.json`, НЕ `.sc`/`.solidcraft`)*
+- **`file.export`**: `path`, `format?: stl|stla|obj|step|glb|urdf|json`, `bodies?`, `quality?: standard|fine|finest`, `objects?: body|component`, `lay_on_print_faces?: bool` (+ `file.export_step`, `file.export_stl`, `file.export_obj`, `file.export_urdf`, `file.save_mesh`, `sketch.export_dxf`). **НЕ использовать ZIP-форматы `3mf`, `3mf-tagged`, `file.export_3mf`, `.sc`, `.solidcraft`.**
